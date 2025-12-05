@@ -37,11 +37,15 @@ public class MainActivity extends AppCompatActivity {
                         public void onResponse(Call<List<Pytanie>> call, Response<List<Pytanie>> response) {
                             if (!response.isSuccessful()){
                                 Toast.makeText(MainActivity.this, response.code(), Toast.LENGTH_SHORT).show();
+                                return;
                             }
+                            List<Pytanie> pytania = response.body();
+                            Toast.makeText(MainActivity.this, pytania.get(0).getTrescpytania(), Toast.LENGTH_SHORT).show();
                         }
 
                         @Override
                         public void onFailure(Call<List<Pytanie>> call, Throwable t) {
+                            Toast.makeText(MainActivity.this, t.getMessage(), Toast.LENGTH_SHORT).show();
 
                         }
                     }
